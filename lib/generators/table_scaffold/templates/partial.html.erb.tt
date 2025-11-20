@@ -1,0 +1,19 @@
+<div id="<%%= dom_id(<%= singular_name %>) %>" class="card mb-3">
+  <div class="card-body">
+<% attributes.each do |attribute| -%>
+    <p class="card-text">
+      <strong><%= attribute.human_name %>:</strong>
+      <%%= <%= singular_name %>.<%= attribute.name %> %>
+    </p>
+<% end -%>
+  </div>
+  <div class="card-footer">
+    <%% if action_name != "show" %>
+      <%%= link_to "Show", <%= singular_name %>, class: "btn btn-outline-primary btn-sm" %>
+    <%% end %>
+    <%% if action_name != "edit" %>
+      <%%= link_to "Edit", edit_<%= singular_name %>_path(<%= singular_name %>), class: "btn btn-outline-secondary btn-sm" %>
+    <%% end %>
+    <%%= link_to "Destroy", <%= singular_name %>, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-outline-danger btn-sm" %>
+  </div>
+</div>

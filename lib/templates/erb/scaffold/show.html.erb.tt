@@ -1,0 +1,7 @@
+<p style="color: green"><%%= notice %></p>
+
+<%%= render @<%= singular_table_name %> %>
+
+<div class="mt-3">
+  <%%= link_to "Back to <%= plural_table_name.humanize.downcase %>", <%= plural_table_name %>_path %>
+</div>

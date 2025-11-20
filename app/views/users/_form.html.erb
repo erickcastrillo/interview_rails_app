@@ -1,0 +1,53 @@
+<%= form_with(model: user) do |form| %>
+  <div id="user-form-content">
+    <div class="mb-3">
+      <%= form.label :name, class: "form-label" %>
+      <%= form.text_field :name, class: "form-control #{'is-invalid' if user.errors.has_key?(:name)}" %>
+      <% if user.errors.has_key?(:name) %>
+        <div class="invalid-feedback">
+          <%= user.errors[:name].first %>
+        </div>
+      <% end %>
+    </div>
+    <div class="form-check mb-3">
+      <%= form.label :is_cool, class: "form-label" %>
+      <%= form.checkbox :is_cool, class: "form-check-input #{'is-invalid' if user.errors.has_key?(:is_cool)}", id: "user_is_cool" %>
+      <% if user.errors.has_key?(:is_cool) %>
+        <div class="invalid-feedback d-block">
+          <%= user.errors[:is_cool].first %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :reason_for_cool, class: "form-label" %>
+      <%= form.select :reason_for_cool, ["", "Just Because", "A Hunch", "No Idea"], {}, class: "form-select #{'is-invalid' if user.errors.has_key?(:reason_for_cool)}", id: "user_reason_for_cool" %>
+      <% if user.errors.has_key?(:reason_for_cool) %>
+        <div class="invalid-feedback d-block">
+          <%= user.errors[:reason_for_cool].first %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.submit class: "btn btn-primary" %>
+    </div>
+  </div>
+<% end %>
+<script>
+  document.addEventListener("turbo:load", function() {
+    const isCoolCheckbox = document.getElementById("user_is_cool");
+    const reasonForCoolField = document.getElementById("user_reason_for_cool").parentElement;
+
+    function toggleReasonField() {
+      if (isCoolCheckbox.checked) {
+        reasonForCoolField.style.display = "block";
+      } else {
+        reasonForCoolField.style.display = "none";
+      }
+    }
+
+    isCoolCheckbox.addEventListener("change", toggleReasonField);
+    toggleReasonField();
+  });
+</script>

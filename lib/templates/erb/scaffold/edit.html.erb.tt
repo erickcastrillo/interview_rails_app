@@ -1,0 +1,10 @@
+<%% content_for :title, "Editing <%= singular_table_name.humanize %>" %>
+
+<h1>Editing <%= singular_table_name.humanize %></h1>
+
+<%%= render "form", <%= singular_table_name %>: @<%= singular_table_name %> %>
+
+<div class="mt-3">
+  <%%= link_to "Show this <%= singular_table_name.humanize.downcase %>", @<%= singular_table_name %>, class: "btn btn-link" %> |
+  <%%= link_to "Back to <%= plural_table_name.humanize.downcase %>", <%= plural_table_name %>_path, class: "btn btn-link" %>
+</div>

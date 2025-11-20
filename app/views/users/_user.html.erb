@@ -1,0 +1,25 @@
+<div id="<%= dom_id(user) %>" class="card mb-3">
+  <div class="card-body">
+    <p class="card-text">
+      <strong>Name:</strong>
+      <%= user.name %>
+    </p>
+    <p class="card-text">
+      <strong>Is cool:</strong>
+      <%= user.is_cool %>
+    </p>
+    <p class="card-text">
+      <strong>Reason for cool:</strong>
+      <%= user.reason_for_cool %>
+    </p>
+  </div>
+  <div class="card-footer">
+    <% if action_name != "show" %>
+      <%= link_to "Show", user, class: "btn btn-outline-primary btn-sm" %>
+    <% end %>
+    <% if action_name != "edit" %>
+      <%= link_to "Edit", edit_user_path(user), class: "btn btn-outline-secondary btn-sm" %>
+    <% end %>
+    <%= link_to "Destroy", user, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-outline-danger btn-sm" %>
+  </div>
+</div>

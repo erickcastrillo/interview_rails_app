@@ -1,0 +1,12 @@
+<%% content_for :title, "<%= plural_table_name.titleize %>" %>
+<h1 class="text-center my-4"><%= plural_table_name.titleize %></h1>
+<div class="row row-cols-1 row-cols-md-3 g-4" id="<%= plural_table_name %>">
+  <%% @<%= plural_table_name %>.each do |<%= singular_table_name %>| %>
+    <%%= render <%= singular_table_name %> %>
+  <%% end %>
+</div>
+<div class="row my-4">
+  <div class="col text-end">
+    <%%= link_to "New <%= singular_table_name.humanize.downcase %>", <%= new_helper %>, class: "btn btn-outline-primary" %>
+  </div>
+</div>
